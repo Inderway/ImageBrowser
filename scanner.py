@@ -5,7 +5,7 @@ import shutil
 import database
 
 IMG_PATTERN = re.compile(
-    r"^(\d+)\s?\((\d+)\)\.(png|gif|jpg|jpeg|bmp|webp)$", re.IGNORECASE
+    r"^(\d+)\s?\(j?(\d+)\)\.(png|gif|jpg|jpeg|bmp|webp)$", re.IGNORECASE
 )
 IMG_EXTS = {".png", ".gif", ".jpg", ".jpeg", ".bmp", ".webp"}
 

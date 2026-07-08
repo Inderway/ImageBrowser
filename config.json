@@ -1,0 +1,7 @@
+{
+  "parent_path": "E:/Github/ImageBrowser/test/parent",
+  "batch_size": 200,
+  "extension_length": 2,
+  "img_buffer_path": "E:/Github/ImageBrowser/test/buffer",
+  "xnview_path": "E:/Program Files/XnViewMP"
+}

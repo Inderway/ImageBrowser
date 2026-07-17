@@ -21,7 +21,7 @@ def init_db():
             filename TEXT NOT NULL,
             rel_path TEXT NOT NULL,
             abs_path TEXT NOT NULL UNIQUE,
-            d1 INTEGER,
+            d1 TEXT,
             d2 INTEGER,
             visited INTEGER DEFAULT 0
         )
@@ -62,8 +62,26 @@ def init_db():
     c.execute("CREATE INDEX IF NOT EXISTS idx_images_visited ON images(visited)")
     c.execute("CREATE INDEX IF NOT EXISTS idx_image_tags_image ON image_tags(image_id)")
     c.execute("CREATE INDEX IF NOT EXISTS idx_image_tags_tag ON image_tags(tag_id)")
+    _migrate_d1_to_text(conn)
     conn.commit()
     conn.close()
+
+
+def _migrate_d1_to_text(conn):
+    c = conn.cursor()
+    try:
+        c.execute("SELECT typeof(d1) FROM images LIMIT 1")
+        row = c.fetchone()
+        if row and row[0] == "integer":
+            c.execute("ALTER TABLE images RENAME COLUMN d1 TO d1_old")
+            c.execute("ALTER TABLE images ADD COLUMN d1 TEXT")
+            c.execute("UPDATE images SET d1 = CAST(d1_old AS TEXT)")
+            try:
+                c.execute("ALTER TABLE images DROP COLUMN d1_old")
+            except Exception:
+                pass
+    except Exception:
+        pass
 
 
 def clear_images():

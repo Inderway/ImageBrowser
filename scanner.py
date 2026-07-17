@@ -5,7 +5,7 @@ import shutil
 import database
 
 IMG_PATTERN = re.compile(
-    r"^(\d+)\s?\(j?(\d+)\)\.(png|gif|jpg|jpeg|bmp|webp)$", re.IGNORECASE
+    r"^(\d+(?:_\d+)*)\s?\(j?(\d+)\)\.(png|gif|jpg|jpeg|bmp|webp)$", re.IGNORECASE
 )
 IMG_EXTS = {".png", ".gif", ".jpg", ".jpeg", ".bmp", ".webp"}
 
@@ -19,7 +19,7 @@ def scan_library(parent_path):
             m = IMG_PATTERN.match(fn)
             if not m:
                 continue
-            d1 = int(m.group(1))
+            d1 = m.group(1)
             d2 = int(m.group(2))
             abs_path = os.path.normpath(os.path.join(dirpath, fn))
             rel_path = rel_dir
